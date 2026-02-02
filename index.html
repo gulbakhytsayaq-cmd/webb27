@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WhatsApp UI</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        background: #f0f2f5;
+      }
+
+      .sidebar {
+        width: 30%;
+        background: #ffffff;
+        border-right: 1px solid #ddd;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .top {
+        height: 60px;
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .plus {
+        font-size: 24px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .chat-list {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .chat {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        cursor: pointer;
+      }
+
+      .chat:hover {
+        background: #f5f5f5;
+      }
+
+      .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #ccc;
+        margin-right: 12px;
+      }
+
+      .chat-info {
+        flex: 1;
+      }
+
+      .chat-name {
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .chat-msg {
+        font-size: 13px;
+        color: #666;
+      }
+
+      .time {
+        font-size: 12px;
+        color: #999;
+      }
+
+      .menu {
+        position: absolute;
+        top: 65px;
+        left: 200px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        width: 200px;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .menu.open {
+        display: flex;
+      }
+      .menu div {
+        padding: 12px 15px;
+        cursor: pointer;
+      }
+
+      .menu div:hover {
+        background: #f5f5f5;
+      }
+
+      .content {
+        width: 70%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .download {
+        padding: 10px 25px;
+        background: #25d366;
+        border: none;
+        color: white;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+      .content {
+        width: 1160px;
+        height: 60px;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        padding-left: 7px;
+        padding-right: 7px;
+      }
+      .Menu {
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        width: 220px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        display: none;
+        flex-direction: column;
+        z-index: 100;
+      }
+
+      .Menu div {
+        padding: 12px;
+        cursor: pointer;
+      }
+
+      .Menu div:hover {
+        background: #f5f5f5;
+      }
+
+      .Menu hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: auto;
+        width: 60px;
+        background-color: #f2f2f2;
+      "
+      class="line1"
+    >
+      <div class="col">
+        <img width="50px" height="45px" src="messange.jpeg" />
+        <img width="50px" height="45px" src="status.jpeg" />
+        <img width="50px" height="45px" src="chat.jpeg" />
+        <img width="50px" height="45px" src="people.jpeg" />
+      </div>
+      <div class="coll">
+        <img width="40px" height="35px" src="galery.jpeg" />
+        <img width="40px" height="35px" src="nas.jpeg" />
+        <img width="40px" height="35px" src="me.jpeg" />
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="top">
+        <strong>WhatsApp</strong>
+
+        <div style="display: flex; gap: 10px" class="toge">
+          <img width="40px" height="38px" src="plus.jpeg" />
+          <div class="plus" id="plusBtn">
+            <img
+              style="margin-top: 2px"
+              width="30px"
+              height="35px"
+              src="more.jpeg"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-list">
+        <div class="chat">
+          <div class="avatar">
+            <img
+              width="60px"
+              height="55px"
+              style="margin-top: -8px; margin-left: -8px"
+              src="dilyab.jpeg"
+            />
+          </div>
+          <div class="chat-info">
+            <div class="chat-name">сигма сигма бой</div>
+            <div class="chat-msg">Каш❤️❤️</div>
+          </div>
+          <div class="time">07:05</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar">
+            <img
+              width="60px"
+              height="55px"
+              style="margin-top: -8px; margin-left: -8px"
+              src="inkar.jpeg"
+            />
+          </div>
+          <div class="chat-info">
+            <div class="chat-name">Моя кара кыз ❤️</div>
+            <div class="chat-msg">🤣🤣🤣</div>
+          </div>
+          <div class="time">01:36</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar">
+            <img
+              width="60px"
+              height="55px"
+              style="margin-top: -8px; margin-left: -8px"
+              src="inkar.jpeg"
+            />
+          </div>
+          <div class="chat-info">
+            <div class="chat-name">Жаннатым 🤍</div>
+            <div class="chat-msg">👍 реакция</div>
+          </div>
+          <div class="time">00:01</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar">
+            <img
+              width="60px"
+              height="55px"
+              style="margin-top: -8px; margin-left: -8px"
+              src="dilyab.jpeg"
+            />
+          </div>
+          <div class="chat-info">
+            <div class="chat-name">Dilya birthday 🎉</div>
+            <div class="chat-msg">Білімім дейді</div>
+          </div>
+          <div class="time">Yesterday</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar">
+            <img
+              style="width: 45px; height: 45px; border-radius: 50px"
+              src="medin.jpeg"
+            />
+          </div>
+          <div class="chat-info">
+            <div class="chat-name">Медина 🌸</div>
+            <div class="chat-msg">Ок, кейін жазам</div>
+          </div>
+          <div class="time">Saturday</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar">
+            <img
+              width="60px"
+              height="55px"
+              style="margin-top: -8px; margin-left: -8px"
+              src="inkar.jpeg"
+            />
+          </div>
+          <div class="chat-info">
+            <div class="chat-name">Инкар апке</div>
+            <div class="chat-msg">❤️ реакция</div>
+          </div>
+          <div class="time">Saturday</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu" id="menu">
+      <div>New group</div>
+      <div>Starred messages</div>
+      <div>Select chats</div>
+      <div>Mark all as read</div>
+      <div>App lock</div>
+      <div>Log out</div>
+    </div>
+    <div style="display: flex; flex-direction: column" class="cont">
+      <div class="content">
+        <div style="display: flex; gap: 7px; padding-top: 20px" class="inkar">
+          <img style="width: 45px; height: 45px" src="inkar.jpeg" />
+          <div style="display: flex; flex-direction: column" class="text">
+            <p style="font-size: 14px; margin-top: 9px">Іңкәр әпке 2</p>
+            <p style="font-size: 12px; color: #666; margin-top: -12px">
+              online
+            </p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 3px" class="row">
+          <img style="width: 45px; height: 48px" src="video.jpeg" />
+          <img style="width: 45px; height: 43px" src="poisk.jpeg" />
+          <img
+            id="chatMenuBtn"
+            style="width: 38px; height: 34px; cursor: pointer"
+            src="more.jpeg"
+          />
+          <div class="Menu" id="chatMenu">
+            <div>Contact info</div>
+            <div>Select messages</div>
+            <div>Mute notifications</div>
+            <div>Disappearing messages</div>
+            <div>Add to favourites</div>
+            <div>Close chat</div>
+            <hr />
+            <div>Report</div>
+            <div>Block</div>
+            <div>Clear chat</div>
+            <div>Delete chat</div>
+          </div>
+        </div>
+      </div>
+      <div class="content2">
+        <div style="position: absolute; z-index: 1" class="absolyte">
+          <div
+            style="
+              width: 200px;
+              height: 35px;
+              background-color: palevioletred;
+              border: none;
+              border-radius: 6px;
+              padding-left: 6px;
+              margin-left: 930px;
+            "
+            class="mes"
+          >
+            <p>екыншы этаждамын</p>
+            <p
+              style="
+                font-size: 12px;
+                margin-top: -14px;
+                margin-left: 150px;
+                color: #666;
+              "
+            >
+              15:00
+            </p>
+          </div>
+          <div
+            style="
+              width: 50px;
+              height: 35px;
+              background-color: palevioletred;
+              border: none;
+              border-radius: 6px;
+              padding-left: 6px;
+              margin-left: 1080px;
+            "
+            class="mes"
+          >
+            <p>я</p>
+            <p
+              style="
+                font-size: 12px;
+                margin-top: -14px;
+                margin-left: 15px;
+                color: #666;
+              "
+            >
+              15:00
+            </p>
+          </div>
+          <img
+            style="width: 360px; height: 370px; padding-left: 40px"
+            src="withI.jpeg"
+          />
+          <div
+            style="
+              width: 80px;
+              height: 80px;
+              background-color: palevioletred;
+              font-size: 50px;
+              border-radius: 6px;
+              margin-left: 1060px;
+            "
+            class="mes"
+          >
+            <p>😍</p>
+            <p
+              style="
+                font-size: 12px;
+                margin-top: -54px;
+                margin-left: 40px;
+                color: #666;
+              "
+            >
+              15:00
+            </p>
+          </div>
+          <input
+            style="
+              width: 1140px;
+              height: 40px;
+              background-color: white;
+              border-radius: 20px;
+              border: none;
+              color: #666;
+              font-size: 12px;
+              margin-top: 20px;
+              padding-left: 70px;
+              position: relative;
+            "
+            type="text"
+            placeholder="Type a message"
+          />
+          <p
+            style="position: absolute; top: 600px; left: 30px; font-size: 30px"
+          >
+            +
+          </p>
+          <img
+            style="
+              width: 40px;
+              height: 30px;
+              position: absolute;
+              top: 630px;
+              left: 1070px;
+            "
+            src="audio.jpeg"
+          />
+        </div>
+        <img
+          style="position: relative; z-index: 0"
+          width="1160px"
+          height="670px"
+          src="fon.jpeg"
+        />
+      </div>
+    </div>
+
+    <script>
+      const plus = document.getElementById("plusBtn");
+      const menu = document.getElementById("menu");
+
+      plus.onclick = (e) => {
+        e.stopPropagation();
+        menu.classList.toggle("open");
+      };
+
+      document.onclick = () => {
+        menu.classList.remove("open");
+      };
+      const btn = document.getElementById("chatMenuBtn");
+      const Menu = document.getElementById("chatMenu");
+
+      btn.onclick = () => {
+        if (Menu.style.display === "flex") {
+          Menu.style.display = "none";
+        } else {
+          Menu.style.display = "flex";
+        }
+      };
+    </script>
+  </body>
+</html>
